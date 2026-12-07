@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vocal Remover — Pisah Vokal &amp; Musik di HP</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.18.0/dist/ort.min.js"></script>
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <h1>Vocal Remover</h1>
+    <p class="sub">Pisah vokal dan musik dari lagu — gratis, tanpa akun, tanpa API key,
+      dan lagumu <strong>tidak di-upload ke mana pun</strong>: semua proses jalan di HP kamu.</p>
+  </header>
+
+  <section class="card" id="step1">
+    <h2>1 · Pilih lagu</h2>
+    <label class="file-btn" for="fileInput">Pilih file audio</label>
+    <input type="file" id="fileInput" accept="audio/*,.mp3,.wav,.m4a,.ogg,.flac" hidden>
+    <p class="file-info" id="fileInfo">Belum ada file dipilih. MP3, WAV, M4A, OGG, FLAC.</p>
+  </section>
+
+  <section class="card" id="step2">
+    <h2>2 · Model AI</h2>
+    <p class="muted">Model <code>UVR-MDX-NET-Voc_FT</code> (67 MB, dari proyek UVR) diunduh
+      <strong>sekali saja</strong>, lalu tersimpan di HP — buka berikutnya tidak unduh lagi.
+      Keaslian file dicek pakai SHA-256.</p>
+    <div class="model-status" id="modelStatus">Model belum diunduh.</div>
+    <button class="btn" id="modelBtn">Unduh model (67 MB)</button>
+    <div class="progress" id="modelProgress" hidden>
+      <div class="bar" id="modelBar"></div>
+    </div>
+    <p class="muted small" id="modelPct"></p>
+  </section>
+
+  <section class="card" id="step3">
+    <h2>3 · Pisah</h2>
+    <button class="btn primary" id="goBtn" disabled>Pisah vokal &amp; musik</button>
+    <div class="progress" id="sepProgress" hidden>
+      <div class="bar" id="sepBar"></div>
+    </div>
+    <p class="status" id="sepStatus"></p>
+    <p class="muted small">Jujur soal kecepatan: prosesnya jalan di prosesor HP (WASM, 1 inti),
+      jadi <strong>tidak cepat</strong>. Sekali proses per ~6 detik lagu butuh beberapa detik
+      di HP kelas menengah; lagu 3 menit bisa makan waktu beberapa menit. Coba dulu dengan
+      klip 30 detik biar tahu kecepatannya di HP kamu. Layar boleh tetap menyala — jangan
+      pindah aplikasi saat proses jalan.</p>
+  </section>
+
+  <section class="card" id="results" hidden>
+    <h2>Hasil</h2>
+    <div class="stem">
+      <h3>Vokal</h3>
+      <audio id="vocalAudio" controls preload="none"></audio>
+      <a class="btn" id="vocalDl" download>Unduh vokal (.wav)</a>
+    </div>
+    <div class="stem">
+      <h3>Musik (instrumental)</h3>
+      <audio id="instrAudio" controls preload="none"></audio>
+      <a class="btn" id="instrDl" download>Unduh musik (.wav)</a>
+    </div>
+    <button class="btn ghost" id="againBtn">Pisah lagu lain</button>
+  </section>
+
+  <footer class="muted small">
+    <p>Model: UVR-MDX-NET-Voc_FT (lisensi MIT, mirror dari rilis resmi Ultimate Vocal
+      Remover) — terima kasih untuk Anjok07 &amp; tim UVR. Mesin inferensi:
+      onnxruntime-web 1.18.0. STFT &amp; chunking mengikuti algoritma UVR MDX persis.</p>
+    <p>Privasi: file audio dan model tidak pernah keluar dari HP kamu. Tidak ada server,
+      tidak ada pelacakan.</p>
+  </footer>
+</main>
+<script src="dsp.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
